@@ -1,0 +1,124 @@
+/* —— Forms & auth pages —— */
+.route-loading {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  padding: 2rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.auth-page {
+  flex: 1;
+  padding: 2rem 1.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--bg);
+}
+
+.auth-card {
+  width: min(380px, 100%);
+  margin-top: 2rem;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.auth-card h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+}
+
+.form input,
+.form textarea {
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.form textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.tab4u-import-result-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.tab4u-import-result-list li[data-ok="false"] {
+  border-inline-start: 3px solid var(--danger);
+  padding-inline-start: 0.5rem;
+}
+
+.tab4u-import-result-list li[data-ok="true"] {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 0.5rem;
+}
+
+.role-field {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  margin: 0;
+}
+
+.role-field legend {
+  padding: 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.inline {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: 1rem;
+  color: var(--text-h);
+}
+
+.form-error {
+  color: var(--danger);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.auth-links {
+  margin-top: 1.35rem;
+  font-size: 0.92rem;
+
+  a {
+    color: var(--accent);
+  }
+}

@@ -1,0 +1,242 @@
+/* —— Live rehearsal (Phase 7): high-contrast stage view —— */
+.app-main:has(.live-page) {
+  max-width: none;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.live-page {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #070708;
+  color: #f4f3ef;
+}
+
+.live-page--center {
+  min-height: min(100svh, 100%);
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.live-page-muted {
+  margin: 0;
+  color: rgba(244, 243, 239, 0.72);
+  font-size: clamp(1rem, 2.8vw, 1.15rem);
+}
+
+.live-page-error {
+  margin: 0;
+  color: #ffb4c4;
+  font-size: clamp(1rem, 2.8vw, 1.15rem);
+  max-width: 28rem;
+  text-align: center;
+}
+
+.live-page-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem 0.75rem;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.live-page-title-block {
+  min-width: 0;
+}
+
+.live-page-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 4.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fafaf8;
+}
+
+.live-page-artist {
+  margin: 0.35rem 0 0;
+  font-size: clamp(0.95rem, 2.6vw, 1.15rem);
+  color: rgba(244, 243, 239, 0.78);
+}
+
+.live-page-quit {
+  flex-shrink: 0;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fafaf8;
+}
+
+.live-page-quit:hover:not(:disabled) {
+  background: rgba(255, 80, 120, 0.35);
+  border-color: rgba(255, 120, 150, 0.55);
+}
+
+.live-page-scroll {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: auto;
+  padding: 1.25rem 1.25rem 5.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.live-page-lines {
+  max-width: 42rem;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+/* Full-width score: wrap chord+lyric at shared monospace columns (see LiveLyricsBody). */
+.live-chords-fit-outer {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.live-chords-char-ruler {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: pre;
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* One size for ruler + chord + lyric so wrap columns match source spacing. */
+.live-chords-char-ruler,
+.live-chord-lyrics-chord,
+.live-chord-lyrics-lyric {
+  font-size: clamp(1.22rem, 4.2vw, 2.15rem);
+}
+
+.live-chords-fit-inner {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.live-page-lines--chords {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.live-chord-lyric-block {
+  margin-bottom: clamp(0.85rem, 2.5vw, 1.35rem);
+}
+
+.live-chord-lyric-pair {
+  margin-bottom: 0;
+}
+
+.live-chord-lyric-pair--wrap {
+  margin-top: 0.2rem;
+}
+
+.live-chord-lyric-pair-inner {
+  display: block;
+  vertical-align: top;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.live-chord-lyrics-chord {
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  color: #ffd066;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.live-chord-lyrics-lyric {
+  font-family: var(--mono);
+  font-weight: 600;
+  line-height: 1.45;
+  color: #fafaf8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.live-line {
+  margin-bottom: clamp(1rem, 3vw, 1.75rem);
+}
+
+.live-chord {
+  font-family: var(--mono);
+  font-size: clamp(1.15rem, 3.4vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #ffd066;
+  min-height: 1.35em;
+}
+
+.live-lyric {
+  font-size: clamp(1.5rem, 5.2vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.38;
+  color: #fafaf8;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.live-page-bar {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.85rem 1.25rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 8, 0) 0%,
+    rgba(7, 7, 8, 0.92) 35%,
+    rgba(7, 7, 8, 1) 100%
+  );
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.live-scroll-toggle {
+  border-radius: 999px;
+  padding: 0.65rem 1.35rem;
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fafaf8;
+  font-weight: 600;
+}
+
+.live-scroll-toggle--on {
+  border-color: rgba(255, 208, 102, 0.65);
+  box-shadow: 0 0 0 1px rgba(255, 208, 102, 0.35);
+}
+
+.live-scroll-toggle:disabled {
+  opacity: 0.85;
+  cursor: default;
+}

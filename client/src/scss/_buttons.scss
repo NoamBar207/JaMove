@@ -1,0 +1,28 @@
+.btn {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--text-h);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.btn.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn.btn-ghost {
+  background: transparent;
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}

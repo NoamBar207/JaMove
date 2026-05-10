@@ -1,0 +1,9 @@
+/* Entry: load partials in cascade order (tokens → page chrome → live). */
+@use './scss/tokens';
+@use './scss/base';
+@use './scss/auth';
+@use './scss/buttons';
+@use './scss/app-shell';
+@use './scss/results';
+@use './scss/typography';
+@use './scss/live';
